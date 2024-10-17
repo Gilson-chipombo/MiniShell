@@ -14,6 +14,13 @@
 
 int	main(void)
 {
-	printf("this the very begining of minishel project");
+	t_shell	data;
+
+	memset(&data, 0, sizeof(t_shell));
+	while (1)
+	{
+		printf(BLUE "minishell" RESET);
+		data.cmd_input = readline("> ");
+	}
 	return (0);
 }
