@@ -13,6 +13,7 @@
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
+# include "./libft/libft.h"
 # include <readline/history.h>
 # include <readline/readline.h>
 # include <signal.h>
@@ -28,9 +29,23 @@
 # define CYAN "\033[0;36m"
 # define RESET "\033[0m"
 
+typedef struct s_command
+{
+	/* data */
+}		t_command;
+
+
 typedef struct s_shell
 {
-	char	*cmd_input;
-}			t_shell;
+	char				*cmd_input;
+	char				*cur_dir;
+	char				*username;
+	char				**commands;
+	char				**cmd_args;
+	struct sigaction	sa;
+
+}						t_shell;
+
+void    get_commands(char *input_str);
 
 #endif

@@ -16,11 +16,17 @@ int	main(void)
 {
 	t_shell	data;
 
-	memset(&data, 0, sizeof(t_shell));
+	ft_memset(&data, 0, sizeof(t_shell));
+	data.cur_dir = getcwd(NULL, 0);
+	data.username = getenv("USER");
 	while (1)
 	{
-		printf(BLUE "minishell" RESET);
+		if (NULL != data.username)
+			printf(BLUE "%s" RESET, data.username);
+		else
+			printf(BLUE "minishell %s" RESET, data.cur_dir);
 		data.cmd_input = readline("> ");
+		get_commands(data.cmd_input);
 	}
 	return (0);
 }

@@ -16,24 +16,32 @@ CC = cc
 
 CFLAGS = -Wall -Wextra -Werror
 
-SRC = minishell.c 
+SRC = minishell.c exec_cmd.c
 
 OBJ = $(SRC:.c=.o)
+
+LIBFT = ./libft/libft.a
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
-$(NAME): $(OBJ)
-	$(CC) $(CFLAGS) $(OBJ) -lreadline -o $(NAME)
+$(NAME): $(LIBFT) $(OBJ)
+	$(CC) $(CFLAGS) $(OBJ) $(LIBFT) -lreadline -o $(NAME)
+
+$(LIBFT):
+	$(MAKE) -C ./libft
 
 all: $(NAME)
 
 clean:
-	rm $(OBJ)
+	rm -f $(OBJ)
+	$(MAKE) clean -C ./libft
 
 fclean: clean
-	rm $(NAME)
+	rm -f $(NAME)
+	$(MAKE) fclean -C ./libft
 
 re: fclean all
+	$(MAKE) re -C ./libft
 
-.Phony: all clean fclean re
+.PHONY: all clean fclean re
