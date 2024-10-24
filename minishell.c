@@ -12,12 +12,15 @@
 
 #include "minishell.h"
 
-int	main(void)
+int main(int ac, char *av[], char *envp[])
 {
 	t_shell	data;
 
+	if (ac > 1 || av == NULL)
+		return 0;
 	ft_memset(&data, 0, sizeof(t_shell));
 	data.cur_dir = getcwd(NULL, 0);
+	data.envp = envp;
 	data.username = getenv("USER");
 	while (1)
 	{
@@ -26,7 +29,7 @@ int	main(void)
 		else
 			printf(BLUE "minishell %s" RESET, data.cur_dir);
 		data.cmd_input = readline("> ");
-		get_commands(data.cmd_input);
+		get_commands(&data);
 	}
 	return (0);
 }

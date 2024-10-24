@@ -12,15 +12,18 @@
 
 #include "minishell.h"
 
-void	get_commands(char *str)
+void	get_commands(t_shell *data)
 {
-	char	**cmd_input;
-	int		i;
-
-	i = -1;
-	cmd_input = ft_split(str, ' ');
-	while (cmd_input[++i])
+	input_handler(data);
+	data->new_process = fork();
+	if (data->new_process == 0)
 	{
-		printf("%d -> %s\n", i + 1, cmd_input[i]);
+		if (ft_strncmp("/bin/", data->cmd_args[0], 5) != 0)
+			data->exec_path = ft_strjoin("/bin/", data->cmd_args[0]);
+		else
+			data->exec_path = data->cmd_args[0];
+		execve(data->exec_path, data->cmd_args, data->envp);
 	}
+	else
+		wait(NULL);
 }

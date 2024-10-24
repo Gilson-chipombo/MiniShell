@@ -29,11 +29,3 @@ char	*ft_strdup(const char *s)
 	newstr[i] = '\0';
 	return (newstr);
 }
-/*
-int	main()
-{
-	char	str[]="Don´t panic";
-	printf("%s\n",strdup(str));
-	printf("%s",ft_strdup(str));
-	return (0);
-}*/

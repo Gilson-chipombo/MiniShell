@@ -16,6 +16,7 @@
 # include "./libft/libft.h"
 # include <readline/history.h>
 # include <readline/readline.h>
+# include <sys/wait.h>
 # include <signal.h>
 # include <stdio.h>
 # include <stdlib.h>
@@ -32,20 +33,22 @@
 typedef struct s_command
 {
 	/* data */
-}		t_command;
-
+}						t_command;
 
 typedef struct s_shell
 {
 	char				*cmd_input;
 	char				*cur_dir;
 	char				*username;
-	char				**commands;
+	char				*exec_path;
+	char				**envp;
 	char				**cmd_args;
+	pid_t				new_process;
 	struct sigaction	sa;
 
 }						t_shell;
 
-void    get_commands(char *input_str);
+void					get_commands(t_shell *data);
+void					input_handler(t_shell *data);
 
 #endif
