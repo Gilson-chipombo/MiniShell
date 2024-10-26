@@ -50,5 +50,6 @@ typedef struct s_shell
 
 void					get_commands(t_shell *data);
 void					input_handler(t_shell *data);
+void					print_history(void);
 
 #endif
