@@ -12,12 +12,41 @@
 
 #include "minishell.h"
 
-void    input_handler(t_shell *data)
+char	**add_char_into_matrix(char **matrix, char *s)
 {
-    if (ft_strchr(data->cmd_input, '|') != NULL)
-        printf("pipe included\n");
-    else
-    {
-        data->cmd_args = ft_split(data->cmd_input, ' ');
-    }
+	char	**new_matrix;
+	int		y;
+	size_t	x;
+
+	y = 0;
+	while (matrix[y])
+		y++;
+	new_matrix = (char **)malloc(sizeof(char *) * (y + 1));
+	if (NULL == new_matrix)
+		return (NULL);
+	y = -1;
+	while (matrix[++y])
+	{
+		x = ft_strlen(matrix[y]) + ft_strlen(s) + 2;
+		new_matrix[y] = (char *)malloc(sizeof(char) * x);
+		if (NULL == new_matrix[y])
+			return (NULL);
+		ft_strlcpy(new_matrix[y], matrix[y], ft_strlen(matrix[y]) + 1);
+		ft_strlcat(new_matrix[y], "/", x);
+		ft_strlcat(new_matrix[y], s, x);
+	}
+	new_matrix[y] = NULL;
+	free_matrix(matrix);
+	return (new_matrix);
+}
+
+void	input_handler(t_shell *data)
+{
+	if (ft_strchr(data->cmd_input, '|') != NULL)
+		printf("pipe included\n");
+	else
+	{
+		data->cmd_args = ft_split2(data->cmd_input);
+		parser(data);
+	}
 }

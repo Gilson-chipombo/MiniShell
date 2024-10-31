@@ -12,12 +12,12 @@
 
 #include "minishell.h"
 
-int main(int ac, char *av[], char *envp[])
+int	main(int ac, char *av[], char *envp[])
 {
 	t_shell	data;
 
 	if (ac > 1 || av == NULL)
-		return 0;
+		return (0);
 	ft_memset(&data, 0, sizeof(t_shell));
 	data.cur_dir = getcwd(NULL, 0);
 	data.envp = envp;

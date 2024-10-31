@@ -16,7 +16,8 @@ CC = cc
 
 CFLAGS = -Wall -Wextra -Werror
 
-SRC = minishell.c exec_cmd.c terminal_input_hanler.c set_free.c
+SRC = minishell.c exec_cmd.c terminal_input_hanler.c set_free.c ft_split2.c \
+		parser.c
 
 OBJ = $(SRC:.c=.o)
 

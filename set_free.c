@@ -20,6 +20,6 @@ void	free_matrix(char **data)
 		return ;
 	i = 0;
 	while (data[i])
-        free(data[i++]);
-    free(data);
+		free(data[i++]);
+	free(data);
 }

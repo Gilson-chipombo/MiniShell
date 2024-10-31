@@ -16,10 +16,11 @@
 # include "./libft/libft.h"
 # include <readline/history.h>
 # include <readline/readline.h>
-# include <sys/wait.h>
 # include <signal.h>
+# include <stdbool.h>
 # include <stdio.h>
 # include <stdlib.h>
+# include <sys/wait.h>
 # include <unistd.h>
 
 # define RED "\033[0;31m"
@@ -30,17 +31,12 @@
 # define CYAN "\033[0;36m"
 # define RESET "\033[0m"
 
-typedef struct s_command
-{
-	/* data */
-}						t_command;
-
 typedef struct s_shell
 {
 	char				*cmd_input;
 	char				*cur_dir;
 	char				*username;
-	char				*exec_path;
+	char				**exec_path;
 	char				**envp;
 	char				**cmd_args;
 	pid_t				new_process;
@@ -50,5 +46,9 @@ typedef struct s_shell
 
 void					get_commands(t_shell *data);
 void					input_handler(t_shell *data);
+void					parser(t_shell *data);
+void					free_matrix(char **data);
+char					**ft_split2(char const *s);
+char					**add_char_into_matrix(char **matrix, char *s);
 
 #endif
