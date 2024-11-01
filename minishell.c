@@ -29,7 +29,22 @@ int	main(int ac, char *av[], char *envp[])
 		else
 			printf(BLUE "minishell %s" RESET, data.cur_dir);
 		data.cmd_input = readline("> ");
-		get_commands(&data);
+		if(strcmp(data.cmd_input, "exit") == 0)
+			break;
+		if (strcmp(data.cmd_input, "history") == 0)
+			print_history();
+		else
+		{
+			if (data.cmd_input && *data.cmd_input)
+				add_history(data.cmd_input);
+			get_commands(&data);
+		}
+		char **word_export = ft_split(data.cmd_input, ' ');
+		if (word_export[0] != NULL){
+			//if (strcmp("export", word_export[0]) == 0)
+				//ft_export(word_export);
+			
+		}
 	}
 	return (0);
 }

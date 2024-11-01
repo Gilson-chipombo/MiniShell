@@ -50,5 +50,6 @@ void					parser(t_shell *data);
 void					free_matrix(char **data);
 char					**ft_split2(char const *s);
 char					**add_char_into_matrix(char **matrix, char *s);
+void					print_history(void);
 
 #endif
