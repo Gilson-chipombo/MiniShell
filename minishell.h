@@ -51,5 +51,39 @@ void					free_matrix(char **data);
 char					**ft_split2(char const *s);
 char					**add_char_into_matrix(char **matrix, char *s);
 void					print_history(void);
+void					ft_export(char **comand, char **env);
 
 #endif
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

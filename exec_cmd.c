@@ -23,6 +23,12 @@ void	is_builtin(t_shell *data)
 			ft_putstr_fd("bash: cd: ", 1);
 			perror(data->cmd_args[1]);
 		}
+		exit(0);
+	}
+	if (ft_strncmp("export", data->cmd_args[0], 6) == 0)
+	{
+		ft_export(data->cmd_args, data->envp);
+		exit(0);
 	}
 }
 

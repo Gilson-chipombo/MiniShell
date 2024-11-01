@@ -39,12 +39,6 @@ int	main(int ac, char *av[], char *envp[])
 				add_history(data.cmd_input);
 			get_commands(&data);
 		}
-		char **word_export = ft_split(data.cmd_input, ' ');
-		if (word_export[0] != NULL){
-			//if (strcmp("export", word_export[0]) == 0)
-				//ft_export(word_export);
-			
-		}
 	}
 	return (0);
 }

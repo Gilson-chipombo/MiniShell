@@ -48,6 +48,7 @@ void	export(char *var, char **env)
 
 void	ft_export(char **comand, char **env)
 {
+	(void)env;
 	//check sintaxe export variavel
 	int  i = -1;
 	
@@ -55,7 +56,7 @@ void	ft_export(char **comand, char **env)
 	if (i != 2)
 		printf("Formato invalido");
 }
-
+/*
 
 
 int main()
@@ -69,7 +70,7 @@ int main()
     	else 
         	printf("Palavra não encontrada\n");
     	return 0;
-}
+}*/
 
 
 
