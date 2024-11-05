@@ -14,6 +14,7 @@
 
 void	is_builtin(t_shell *data)
 {
+
 	if (ft_strncmp("cd", data->cmd_args[0], 2) == 0)
 	{
 		if (data->cmd_args[1][0] == '\0' || data->cmd_args[1][0] == ';')
@@ -26,10 +27,10 @@ void	is_builtin(t_shell *data)
 		exit(0);
 	}
 	if (ft_strncmp("export", data->cmd_args[0], 6) == 0)
-	{
-		ft_export(data->cmd_args, data->envp);
-		exit(0);
-	}
+		ft_export(data->cmd_args);
+	if (ft_strncmp("env", data->cmd_args[0], 3) == 0)
+		sh_env();
+	
 }
 
 void	get_commands(t_shell *data)
@@ -37,16 +38,17 @@ void	get_commands(t_shell *data)
 	int	x;
 
 	input_handler(data);
+	is_builtin(data);
 	data->new_process = fork();
 	if (data->new_process == 0)
 	{
 		data->exec_path = add_char_into_matrix(ft_split(getenv("PATH"), ':'),
 				data->cmd_args[0]);
-		is_builtin(data);
+		//is_builtin(data);
 		x = -1;
 		while (data->exec_path[++x])
 			execve(data->exec_path[x], data->cmd_args, data->envp);
-		printf("%s: command not found\n", data->cmd_args[0]);
+		//printf("%s: command not found\n", data->cmd_args[0]);
 	}
 	else
 		wait(NULL);

@@ -12,68 +12,97 @@
 
 #include "minishell.h"
 
-void	export(char *var, char **env)
+void	sh_env(void)
 {
-	char *equal_sign = strchr(var, '=');
-	if (equal_sign == NULL)
-	{
-		printf("Formato invalido");
-		return;
-	}
-	
-	char *name = strndup(var, equal_sign - var);
-	char *value = strdup(equal_sign + 1);
+	extern char **environ;
+	int	j;
 
-	for (int i = 0; env[i] != NULL; i++)
-	{
-		if (strncmp(env[i], name, strlen(name)) == 0 && env[i][strlen(name)] == '=')
-		{
-			free(env[i]);
-			printf("%s=%s", name, value);
-			free(name);
-			free(value);
-			return ;
-		}
-	}
-	
-	int env_size = 0;
-	while (env[env_size] != NULL) env_size++;
-	env = realloc(env, sizeof(char *) * (env_size + 2));
-	printf("%s=%s", name, value);
-	env[env_size + 1] = NULL;
-	
-	free(name);
-	free(value);
+	j = 0;
+	while(environ[j] != NULL)
+		printf("%s\n",environ[j++]);
 }
 
-void	ft_export(char **comand, char **env)
+void	show_export(void)
 {
-	(void)env;
-	//check sintaxe export variavel
-	int  i = -1;
+	extern char **environ;
+	int	j;
+
+	j = 0;
+	while(environ[j] != NULL)
+		printf("declare -x %s\n",environ[j++]);
+}
+
+int	ft_check_env_var(char **comand)
+{
+	int		i;
+	int		name_len;
+	char	*equal_sign;
+	char	*name;
+	//char	*value;
+	extern char **environ;
+
+
+	i = -1;
+	equal_sign = strchr(comand[1], '=');
+	if (equal_sign == NULL)
+		return (-2);
+	name = strndup(comand[1], equal_sign - comand[1]);
+	//value = strdup(equal_sign + 1);
+	name_len = strlen(name);
+
+	while(comand[++i] != NULL)
+	{
+		printf("entrei\n");
+		if (strncmp(environ[i], name, name_len) == 0 && environ[i][name_len] == '='){
+			printf("\n\n\n\n\n position %d", i);
+			exit(1);
+			return (i);
+		}
+	}
+	return (-1);
 	
+}
+
+void	ft_export(char **comand)
+{
+	int	i;
+	int	index;
+	extern char **environ;
+	static char *new_env[700];
+	
+	index = ft_check_env_var(comand);
+	if (index == -1)
+	{
+		i = -1;
+		while(environ[++i] != NULL)
+			new_env[i] = environ[i];
+		new_env[i] = comand[1];
+		new_env[i + 1] = NULL;
+		environ = new_env;
+	}else
+		environ[index] = comand[1];
+	i = -1;
 	while (comand[++i] != NULL) ;
-	if (i != 2)
-		printf("Formato invalido");
+	if (i == 1)
+		show_export();
 }
 /*
 
 
-int main()
-{
-	const char *str = "export variavel=valor";
-    	const char *word = "export";
-
-    	char *result = strstr(str, word);
-    	if (result != NULL)
-     		printf("Palavra encontrada: %s\n", result);
-    	else 
-        	printf("Palavra não encontrada\n");
-    	return 0;
-}*/
-
-
-
+while (comand[++i] != NULL) ;
+	if (i != 2){
+		printf("sintaxe error");
+		return ;
+	}
+	char *equal_sign = strchr(comand[1], '=');
+	if (equal_sign == NULL)
+	{
+		printf("Formato invalido\n");
+		return;
+	}
+	//char *name = strndup(comand[1], equal_sign - comand[1]);
+	//char *value = strdup(equal_sign + 1);
+	*/
 
 
 
