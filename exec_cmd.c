@@ -12,18 +12,18 @@
 
 #include "minishell.h"
 
-void	is_builtin(t_shell *data)
+int	is_builtin(t_shell *data)
 {
 	if (ft_strncmp("cd", data->cmd_args[0], 2) == 0)
 	{
 		if (data->cmd_args[1][0] == '\0' || data->cmd_args[1][0] == ';')
-			return ;
+			return 1;
 		if (chdir(data->cmd_args[1]) == -1)
 		{
 			ft_putstr_fd("bash: cd: ", 1);
 			perror(data->cmd_args[1]);
 		}
-		exit(0);
+		return (1);
 	}
 	if (ft_strncmp("export", data->cmd_args[0], 6) == 0)
 		ft_export(data->cmd_args);
@@ -35,19 +35,23 @@ void	get_commands(t_shell *data)
 {
 	int	x;
 
+	if (*data->cmd_input == '\0')
+		return ;
 	input_handler(data);
-	is_builtin(data);
-	data->new_process = fork();
-	if (data->new_process == 0)
+	if (is_builtin(data) != 1)
 	{
-		data->exec_path = add_char_into_matrix(ft_split(getenv("PATH"), ':'),
-				data->cmd_args[0]);
-		// is_builtin(data);
-		x = -1;
-		while (data->exec_path[++x])
-			execve(data->exec_path[x], data->cmd_args, data->envp);
-		// printf("%s: command not found\n", data->cmd_args[0]);
+		data->new_process = fork();
+		if (data->new_process == 0)
+		{
+			data->exec_path = add_char_into_matrix(ft_split(getenv("PATH"),
+						':'), data->cmd_args[0]);
+			x = -1;
+			while (data->exec_path[++x])
+				execve(data->exec_path[x], data->cmd_args, data->envp);
+			printf("%s: command not found\n", data->cmd_args[0]);
+			exit(1);
+		}
+		else
+			wait(NULL);
 	}
-	else
-		wait(NULL);
 }

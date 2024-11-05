@@ -43,6 +43,5 @@ fclean: clean
 	$(MAKE) fclean -C ./libft
 
 re: fclean all
-	$(MAKE) re -C ./libft
 
 .PHONY: all clean fclean re
