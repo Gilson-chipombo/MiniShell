@@ -50,14 +50,10 @@ int	ft_check_env_var(char **comand)
 	//value = strdup(equal_sign + 1);
 	name_len = strlen(name);
 
-	while(comand[++i] != NULL)
+	while(environ[++i] != NULL)
 	{
-		printf("entrei\n");
-		if (strncmp(environ[i], name, name_len) == 0 && environ[i][name_len] == '='){
-			printf("\n\n\n\n\n position %d", i);
-			exit(1);
+		if (strncmp(environ[i], name, name_len) == 0 && environ[i][name_len] == '=')
 			return (i);
-		}
 	}
 	return (-1);
 	
