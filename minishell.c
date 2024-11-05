@@ -29,16 +29,12 @@ int	main(int ac, char *av[], char *envp[])
 		else
 			printf(BLUE "minishell %s" RESET, data.cur_dir);
 		data.cmd_input = readline("> ");
-		if(strcmp(data.cmd_input, "exit") == 0)
-			break;
 		if (strcmp(data.cmd_input, "history") == 0)
 			print_history();
 		else
-		{
 			if (data.cmd_input && *data.cmd_input)
 				add_history(data.cmd_input);
-			get_commands(&data);
-		}
+		get_commands(&data);
 	}
 	return (0);
 }
