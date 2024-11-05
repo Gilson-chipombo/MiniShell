@@ -14,71 +14,69 @@
 
 void	sh_env(void)
 {
-	extern char **environ;
-	int	j;
+	extern char	**environ;
+	int			j;
 
 	j = 0;
-	while(environ[j] != NULL)
-		printf("%s\n",environ[j++]);
+	while (environ[j] != NULL)
+		printf("%s\n", environ[j++]);
 }
 
 void	show_export(void)
 {
-	extern char **environ;
-	int	j;
+	extern char	**environ;
+	int			j;
 
 	j = 0;
-	while(environ[j] != NULL)
-		printf("declare -x %s\n",environ[j++]);
+	while (environ[j] != NULL)
+		printf("declare -x %s\n", environ[j++]);
 }
 
 int	ft_check_env_var(char **comand)
 {
-	int		i;
-	int		name_len;
-	char	*equal_sign;
-	char	*name;
-	//char	*value;
-	extern char **environ;
-
+	int			i;
+	int			name_len;
+	char		*equal_sign;
+	char		*name;
+	extern char	**environ;
 
 	i = -1;
 	equal_sign = strchr(comand[1], '=');
 	if (equal_sign == NULL)
 		return (-2);
 	name = strndup(comand[1], equal_sign - comand[1]);
-	//value = strdup(equal_sign + 1);
 	name_len = strlen(name);
-
-	while(environ[++i] != NULL)
+	while (environ[++i] != NULL)
 	{
-		if (strncmp(environ[i], name, name_len) == 0 && environ[i][name_len] == '=')
+		if (strncmp(environ[i], name, name_len) == 0
+			&& environ[i][name_len] == '=')
 			return (i);
 	}
 	return (-1);
-	
 }
 
 void	ft_export(char **comand)
 {
-	int	i;
-	int	index;
-	extern char **environ;
-	static char *new_env[700];
-	
+	int			i;
+	int			index;
+	extern char	**environ;
+	static char	*new_env[700];
+
 	index = ft_check_env_var(comand);
 	if (index == -1)
 	{
 		i = -1;
-		while(environ[++i] != NULL)
+		while (environ[++i] != NULL)
 			new_env[i] = environ[i];
 		new_env[i] = comand[1];
 		new_env[i + 1] = NULL;
 		environ = new_env;
-	}else
+	}
+	else
 		environ[index] = comand[1];
 	i = -1;
-	while (comand[++i] != NULL) ;
+	while (comand[++i] != NULL)
+		;
 	if (i == 1)
 		show_export();
 }
@@ -94,45 +92,8 @@ while (comand[++i] != NULL) ;
 	if (equal_sign == NULL)
 	{
 		printf("Formato invalido\n");
-		return;
+		return ;
 	}
 	//char *name = strndup(comand[1], equal_sign - comand[1]);
 	//char *value = strdup(equal_sign + 1);
 	*/
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -55,36 +55,3 @@ void					ft_export(char **comand);
 void					sh_env(void);
 
 #endif
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

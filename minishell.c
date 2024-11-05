@@ -24,13 +24,12 @@ int	main(int ac, char *av[], char *envp[])
 	data.username = getenv("USER");
 	while (1)
 	{
-		if (NULL != data.username){
+		if (NULL != data.username)
 			ft_putstr_fd(data.username, 1);
-			//printf(BLUE "%s" RESET, data.username);
-		}else
+		else
 			printf(BLUE "minishell %s" RESET, data.cur_dir);
 		data.cmd_input = readline("> ");
-		if(strcmp(data.cmd_input, "exit") == 0)
+		if (strcmp(data.cmd_input, "exit") == 0)
 			exit(0);
 		if (strcmp(data.cmd_input, "history") == 0)
 			print_history();
