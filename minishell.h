@@ -34,7 +34,6 @@
 typedef struct s_shell
 {
 	char				*cmd_input;
-	char				*cur_dir;
 	char				*username;
 	char				**exec_path;
 	char				**envp;
@@ -53,5 +52,6 @@ char					**add_char_into_matrix(char **matrix, char *s);
 void					print_history(void);
 void					ft_export(char **comand);
 void					sh_env(void);
+void					exit_feat(t_shell *data, int exit_flag);
 
 #endif
