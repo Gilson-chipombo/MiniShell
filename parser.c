@@ -51,12 +51,20 @@ void	parser(t_shell *data)
 	y = -1;
 	while (data->cmd_args[++y])
 	{
-		if (quote_checker(data->cmd_args[y]) == false)
+		if (y != 0 && ft_strncmp(data->cmd_args[0], "echo", 5) == 0)
 		{
-			printf("Quote Error\n");
+			data->echo_args = echo_quote_checker(ft_strchr(data->cmd_input,
+						' ') + 1);
 		}
-		else if ((ft_strchr(data->cmd_args[y], '\'') != NULL)
-			|| (ft_strchr(data->cmd_args[y], '\"') != NULL))
-			swap_value_and_rm_quote(data->cmd_args[y]);
+		else
+		{
+			if (quote_checker(data->cmd_args[y]) == false)
+			{
+				printf("Quote Error\n");
+			}
+			else if ((ft_strchr(data->cmd_args[y], '\'') != NULL)
+						|| (ft_strchr(data->cmd_args[y], '\"') != NULL))
+				swap_value_and_rm_quote(data->cmd_args[y]);
+		}
 	}
 }

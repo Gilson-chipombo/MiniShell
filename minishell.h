@@ -35,6 +35,7 @@ typedef struct s_shell
 {
 	char				*cmd_input;
 	char				*username;
+	char				*echo_args;
 	char				**exec_path;
 	char				**envp;
 	char				**cmd_args;
@@ -47,11 +48,13 @@ void					get_commands(t_shell *data);
 void					input_handler(t_shell *data);
 void					parser(t_shell *data);
 void					free_matrix(char **data);
+char					*echo_quote_checker(char *str);
 char					**ft_split2(char const *s);
 char					**add_char_into_matrix(char **matrix, char *s);
 void					print_history(void);
 void					ft_export(char **comand);
 void					sh_env(void);
 void					exit_feat(t_shell *data, int exit_flag);
+void					echo_feat(t_shell *data);
 
 #endif

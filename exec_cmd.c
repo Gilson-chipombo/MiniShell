@@ -14,7 +14,7 @@
 
 int	is_builtin(t_shell *data)
 {
-	if (ft_strncmp("cd", data->cmd_args[0], 3) == 0)
+	if (ft_strncmp(data->cmd_args[0], "cd", 3) == 0)
 	{
 		if (data->cmd_args[1][0] == '\0' || data->cmd_args[1][0] == ';')
 			return (1);
@@ -25,12 +25,12 @@ int	is_builtin(t_shell *data)
 		}
 		return (1);
 	}
-	if (ft_strncmp("export", data->cmd_args[0], 7) == 0)
+	if (ft_strncmp(data->cmd_args[0], "export", 7) == 0)
 	{
 		ft_export(data->cmd_args);
 		return (1);
 	}
-	if (ft_strncmp("env", data->cmd_args[0], 4) == 0)
+	if (ft_strncmp(data->cmd_args[0], "env", 4) == 0)
 	{
 		sh_env();
 		return (1);
@@ -38,6 +38,11 @@ int	is_builtin(t_shell *data)
 	if (ft_strncmp(data->cmd_args[0], "history", 8) == 0)
 	{
 		print_history();
+		return (1);
+	}
+	if (ft_strncmp(data->cmd_args[0], "echo", 8) == 0)
+	{
+		echo_feat(data);
 		return (1);
 	}
 	if (ft_strncmp(data->cmd_args[0], "exit", 5) == 0)
