@@ -6,18 +6,19 @@
 /*   By: gbravo-f <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/09 11:29:46 by gbravo-f          #+#    #+#             */
-/*   Updated: 2024/11/09 11:30:57 by gbravo-f         ###   ########.fr       */
+/*   Updated: 2024/11/09 16:56:38 by gbravo-f         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-void ft_strcat(char *dest, const char *src) {
-    while (*dest != '\0') {
-        dest++;
-    }
-    while (*src != '\0') {
-        *dest = *src;
-        dest++;
-        src++;
-    }
-    *dest = '\0';
+void	ft_strcat(char *dest, const char *src)
+{
+	while (*dest != '\0')
+		dest++;
+	while (*src != '\0')
+	{
+		*dest = *src;
+		dest++;
+		src++;
+	}
+	*dest = '\0';
 }

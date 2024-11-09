@@ -52,6 +52,7 @@ char					**ft_split2(char const *s);
 char					**add_char_into_matrix(char **matrix, char *s);
 void					print_history(void);
 void					ft_export(char **comand);
+void					ft_unset(char **comand);
 void					sh_env(void);
 void					show_export(void);
 void					ft_sort(int argc, char *argv[]);

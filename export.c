@@ -14,10 +14,10 @@
 
 void	sh_env(void)
 {
-	int					i;
 	extern char	**environ;
 	char		*equal_sign;
 	char		*value;
+	int			i;
 
 	i = 0;
 	while (environ[++i] != NULL)
@@ -33,7 +33,7 @@ void	sh_env(void)
 			if (ft_strchr(environ[i], ' ') == NULL)
 			{
 				value = strdup(equal_sign + 1);
-				if(value[0] != '\0')
+				if (value[0] != '\0')
 					printf("%s\n", environ[i]);
 			}
 		}
@@ -75,7 +75,8 @@ int	ft_check_env_var(char **comand, int pos)
 
 	i = -1;
 	equal_sign = ft_strchr(comand[pos], '=');
-	if (equal_sign == NULL){
+	if (equal_sign == NULL)
+	{
 		ft_strcat(comand[pos], "=' '");
 		equal_sign = strchr(comand[pos], '=');
 	}

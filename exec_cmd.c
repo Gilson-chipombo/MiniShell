@@ -6,7 +6,7 @@
 /*   By: fmalungo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/18 09:49:41 by fmalungo          #+#    #+#             */
-/*   Updated: 2024/10/18 09:49:43 by fmalungo         ###   ########.fr       */
+/*   Updated: 2024/11/09 16:59:15 by gbravo-f         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	is_builtin(t_shell *data)
 		}
 		return (1);
 	}
-	if (ft_strncmp(data->cmd_input ,"export", 8) == 0)
+	if (ft_strncmp(data->cmd_input, "export", 8) == 0)
 	{
 		show_export();
 		return (1);
@@ -33,6 +33,11 @@ int	is_builtin(t_shell *data)
 	if (ft_strncmp("export", data->cmd_args[0], 7) == 0)
 	{
 		ft_export(data->cmd_args);
+		return (1);
+	}
+	if (ft_strncmp("unset", data->cmd_args[0], 6) == 0)
+	{
+		ft_unset(data->cmd_args);
 		return (1);
 	}
 	if (ft_strncmp("env", data->cmd_args[0], 4) == 0)
@@ -45,6 +50,7 @@ int	is_builtin(t_shell *data)
 		print_history();
 		return (1);
 	}
+	
 	return (0);
 }
 
