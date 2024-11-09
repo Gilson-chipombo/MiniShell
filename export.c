@@ -14,25 +14,58 @@
 
 void	sh_env(void)
 {
+	int					i;
 	extern char	**environ;
-	int			j;
+	char		*equal_sign;
+	char		*value;
 
-	j = 0;
-	while (environ[j] != NULL)
-		printf("%s\n", environ[j++]);
+	i = 0;
+	while (environ[++i] != NULL)
+		;
+	ft_sort(i, environ);
+	i = -1;
+	while (environ[++i] != NULL)
+	{
+		equal_sign = NULL;
+		equal_sign = strchr(environ[i], '=');
+		if (equal_sign != NULL)
+		{
+			if (ft_strchr(environ[i], ' ') == NULL)
+			{
+				value = strdup(equal_sign + 1);
+				if(value[0] != '\0')
+					printf("%s\n", environ[i]);
+			}
+		}
+	}
 }
 
 void	show_export(void)
 {
 	extern char	**environ;
-	int			j;
+	char		*name;
+	char		*value;
+	char		*equal_sign;
+	int			i;
 
-	j = 0;
-	while (environ[j] != NULL)
-		printf("declare -x %s\n", environ[j++]);
+	i = 0;
+	while (environ[++i] != NULL)
+		;
+	ft_sort(i, environ);
+	i = -1;
+	while (environ[++i] != NULL)
+	{
+		equal_sign = strchr(environ[i], '=');
+		name = strndup(environ[i], equal_sign - environ[i]);
+		value = ft_strdup(equal_sign + 1);
+		if (ft_strchr(environ[i], ' ') == NULL)
+			printf("declare -x %s=\"%s\"\n", name, value);
+		else
+			printf("declare -x %s\n", name);
+	}
 }
 
-int	ft_check_env_var(char **comand)
+int	ft_check_env_var(char **comand, int pos)
 {
 	int			i;
 	int			name_len;
@@ -41,14 +74,16 @@ int	ft_check_env_var(char **comand)
 	extern char	**environ;
 
 	i = -1;
-	equal_sign = strchr(comand[1], '=');
-	if (equal_sign == NULL)
-		return (-2);
+	equal_sign = ft_strchr(comand[pos], '=');
+	if (equal_sign == NULL){
+		ft_strcat(comand[pos], "=' '");
+		equal_sign = strchr(comand[pos], '=');
+	}
 	name = strndup(comand[1], equal_sign - comand[1]);
-	name_len = strlen(name);
+	name_len = ft_strlen(name);
 	while (environ[++i] != NULL)
 	{
-		if (strncmp(environ[i], name, name_len) == 0
+		if (ft_strncmp(environ[i], name, name_len) == 0
 			&& environ[i][name_len] == '=')
 			return (i);
 	}
@@ -58,42 +93,26 @@ int	ft_check_env_var(char **comand)
 void	ft_export(char **comand)
 {
 	int			i;
+	int			pos;
 	int			index;
 	extern char	**environ;
 	static char	*new_env[700];
 
-	index = ft_check_env_var(comand);
-	if (index == -1)
+	pos = 0;
+	while (comand[++pos] != NULL)
 	{
-		i = -1;
-		while (environ[++i] != NULL)
-			new_env[i] = environ[i];
-		new_env[i] = comand[1];
-		new_env[i + 1] = NULL;
-		environ = new_env;
+		index = ft_check_env_var(comand, pos);
+		if (index < 0)
+		{
+			i = -1;
+			while (environ[++i] != NULL)
+				new_env[i] = environ[i];
+			if (index == -1)
+				new_env[i] = comand[pos];
+			new_env[i + 1] = NULL;
+			environ = new_env;
+		}
+		else
+			environ[index] = comand[pos];
 	}
-	else
-		environ[index] = comand[1];
-	i = -1;
-	while (comand[++i] != NULL)
-		;
-	if (i == 1)
-		show_export();
 }
-/*
-
-
-while (comand[++i] != NULL) ;
-	if (i != 2){
-		printf("sintaxe error");
-		return ;
-	}
-	char *equal_sign = strchr(comand[1], '=');
-	if (equal_sign == NULL)
-	{
-		printf("Formato invalido\n");
-		return ;
-	}
-	//char *name = strndup(comand[1], equal_sign - comand[1]);
-	//char *value = strdup(equal_sign + 1);
-	*/

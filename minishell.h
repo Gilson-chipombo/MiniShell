@@ -53,5 +53,8 @@ char					**add_char_into_matrix(char **matrix, char *s);
 void					print_history(void);
 void					ft_export(char **comand);
 void					sh_env(void);
+void					show_export(void);
+void					ft_sort(int argc, char *argv[]);
+void					ft_strcat(char *dest, const char *src);
 
 #endif

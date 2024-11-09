@@ -25,6 +25,11 @@ int	is_builtin(t_shell *data)
 		}
 		return (1);
 	}
+	if (ft_strncmp(data->cmd_input ,"export", 8) == 0)
+	{
+		show_export();
+		return (1);
+	}
 	if (ft_strncmp("export", data->cmd_args[0], 7) == 0)
 	{
 		ft_export(data->cmd_args);
