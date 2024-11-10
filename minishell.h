@@ -22,6 +22,7 @@
 # include <stdlib.h>
 # include <sys/wait.h>
 # include <unistd.h>
+#include <fcntl.h>
 
 # define RED "\033[0;31m"
 # define GREEN "\033[0;32m"
@@ -57,5 +58,6 @@ void					sh_env(void);
 void					show_export(void);
 void					ft_sort(int argc, char *argv[]);
 void					ft_strcat(char *dest, const char *src);
+int						check_redirection(char **comand);
 
 #endif
