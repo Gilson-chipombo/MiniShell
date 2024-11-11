@@ -73,6 +73,7 @@ void	get_commands(t_shell *data)
 			while (data->exec_path[++x])
 				execve(data->exec_path[x], data->cmd_args, data->envp);
 			printf("%s: command not found\n", data->cmd_args[0]);
+			
 			exit(1);
 		}
 		else
