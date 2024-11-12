@@ -42,6 +42,23 @@ char	**add_char_into_matrix(char **matrix, char *s)
 
 void	input_handler(t_shell *data)
 {
+	char *str;
+	int	i;
+
+	i = -1;
+	while (data->cmd_input[i] != '\0')
+	{
+		if (ft_strchr(data->cmd_input, ">>") != NULL)
+            double_output_redirect(data->cmd_input);
+        else if (ft_strchr(data->cmd_input, ">") != NULL)
+            simple_output_redirect(data);
+        else if (ft_strchr(data->cmd_input, "<<") != NULL)
+            simple_input_redirect(data->cmd_input);
+        else if (ft_strchr(data->cmd_input, "<<") != NULL)
+            return ; //double_input_redirect(data->cmd_input);
+        else if (ft_strchr(data->cmd_input, "&>") != NULL || ft_strchr(data->cmd_input, "2>") != NULL)
+            return ;
+	}
 	if (ft_strchr(data->cmd_input, '|') != NULL)
 		printf("pipe included\n");
 	else

@@ -66,14 +66,12 @@ void	get_commands(t_shell *data)
 		data->new_process = fork();
 		if (data->new_process == 0)
 		{
-			check_redirection(data->cmd_args);
 			data->exec_path = add_char_into_matrix(ft_split(getenv("PATH"),
 						':'), data->cmd_args[0]);
 			x = -1;
 			while (data->exec_path[++x])
 				execve(data->exec_path[x], data->cmd_args, data->envp);
 			printf("%s: command not found\n", data->cmd_args[0]);
-			
 			exit(1);
 		}
 		else

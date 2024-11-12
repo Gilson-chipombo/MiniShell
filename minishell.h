@@ -50,6 +50,7 @@ void					input_handler(t_shell *data);
 void					parser(t_shell *data);
 void					free_matrix(char **data);
 char					**ft_split2(char const *s);
+char 					*get_comand_before_redirect(char **comand, char *signal);
 char					**add_char_into_matrix(char **matrix, char *s);
 void					print_history(void);
 void					ft_export(char **comand);
@@ -58,6 +59,11 @@ void					sh_env(void);
 void					show_export(void);
 void					ft_sort(int argc, char *argv[]);
 void					ft_strcat(char *dest, const char *src);
+void					ft_execve(char **comand, char *cmd);
 int						check_redirection(char **comand);
+void					simple_input_redirect(char **comand);
+void					simple_output_redirect(char **comand);
+void					double_output_redirect(char **comand);
+//void					double_input_redirect(char **comand);
 
 #endif
