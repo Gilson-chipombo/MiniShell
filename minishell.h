@@ -35,7 +35,6 @@
 typedef struct s_shell
 {
 	char				*cmd_input;
-	char				*cur_dir;
 	char				*username;
 	char				**exec_path;
 	char				**envp;
@@ -69,5 +68,6 @@ void					simple_input_redirect(t_shell *data);
 void					output_redirect(t_shell *data);
 void					input_redirect(t_shell *data);
 // void					double_input_redirect(char **comand);
+void					exit_feat(t_shell *data, int exit_flag);
 
 #endif

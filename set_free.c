@@ -12,6 +12,20 @@
 
 #include "minishell.h"
 
+void	exit_feat(t_shell *data, int exit_flag)
+{
+	if (*data->cmd_input)
+		free(data->cmd_input);
+	if (*data->username)
+		free(data->username);
+	if (data->cmd_args != NULL)
+		free_matrix(data->cmd_args);
+	if (data->exec_path != NULL)
+		free_matrix(data->exec_path);
+	if (exit_flag == 1)
+		exit(EXIT_SUCCESS);
+}
+
 void	free_matrix(char **data)
 {
 	int	i;

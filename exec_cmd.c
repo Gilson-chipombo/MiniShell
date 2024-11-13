@@ -45,11 +45,13 @@ int	is_builtin(t_shell *data)
 		sh_env();
 		return (1);
 	}
-	if (ft_strncmp(data->cmd_input, "history", 8) == 0)
+	if (ft_strncmp(data->cmd_args[0], "history", 8) == 0)
 	{
 		print_history();
 		return (1);
 	}
+	if (ft_strncmp(data->cmd_args[0], "exit", 5) == 0)
+		exit_feat(data, 1);
 	return (0);
 }
 
@@ -73,7 +75,7 @@ void	get_commands(t_shell *data)
 			while (data->exec_path[++x])
 				execve(data->exec_path[x], data->cmd_args, data->envp);
 			printf("%s: command not found\n", data->cmd_args[0]);
-			exit(1);
+			exit_feat(data, 1);
 		}
 		else
 			wait(NULL);

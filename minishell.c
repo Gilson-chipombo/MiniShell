@@ -44,7 +44,7 @@ int	main(int ac, char *av[], char *envp[])
 		if (*data.cmd_input != '\0')
 			add_history(data.cmd_input);
 		get_commands(&data);
-		// exit_feat(&data, 0);
+		exit_feat(&data, 0);
 	}
 	return (0);
 }
