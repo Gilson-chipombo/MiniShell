@@ -6,7 +6,7 @@
 /*   By: fmalungo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/18 09:49:41 by fmalungo          #+#    #+#             */
-/*   Updated: 2024/10/18 09:49:43 by fmalungo         ###   ########.fr       */
+/*   Updated: 2024/11/09 16:59:15 by gbravo-f         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,8 @@ void	get_commands(t_shell *data)
 		data->new_process = fork();
 		if (data->new_process == 0)
 		{
+			if (data->is_redirect == true)
+				redirection_verify(data);
 			data->exec_path = add_char_into_matrix(ft_split(getenv("PATH"),
 						':'), data->cmd_args[0]);
 			x = -1;

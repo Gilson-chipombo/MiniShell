@@ -14,6 +14,7 @@
 # define MINISHELL_H
 
 # include "./libft/libft.h"
+# include <fcntl.h>
 # include <readline/history.h>
 # include <readline/readline.h>
 # include <signal.h>
@@ -36,10 +37,13 @@ typedef struct s_shell
 	char				*cmd_input;
 	char				*username;
 	char				*echo_args;
+	char				*filename;
 	char				**exec_path;
 	char				**envp;
 	char				**cmd_args;
+	char				**aux;
 	pid_t				new_process;
+	bool				is_redirect;
 	struct sigaction	sa;
 
 }						t_shell;
@@ -50,10 +54,23 @@ void					parser(t_shell *data);
 void					free_matrix(char **data);
 char					*echo_quote_checker(char *str);
 char					**ft_split2(char const *s);
+char					*get_comand_before_redirect(char **comand,
+							char *signal);
 char					**add_char_into_matrix(char **matrix, char *s);
 void					print_history(void);
 void					ft_export(char **comand);
+void					ft_unset(char **comand);
 void					sh_env(void);
+void					show_export(void);
+void					ft_sort(int argc, char *argv[]);
+void					ft_strcat(char *dest, const char *src);
+// void					ft_execve(t_shell *data);
+void					redirection_verify(t_shell *data);
+int						check_redirection(char **comand);
+void					simple_input_redirect(t_shell *data);
+void					output_redirect(t_shell *data);
+void					input_redirect(t_shell *data);
+// void					double_input_redirect(char **comand);
 void					exit_feat(t_shell *data, int exit_flag);
 void					echo_feat(t_shell *data);
 

@@ -40,9 +40,28 @@ char	**add_char_into_matrix(char **matrix, char *s)
 	return (new_matrix);
 }
 
+void	redirection_verify(t_shell *data)
+{
+	// if (*(ft_strchr(data->cmd_input, '>') - 1) == '2'
+	// 	|| (ft_strchr(data->cmd_input, '>') - 1) == '&')
+	// 	return ;
+	if (ft_strchr(data->cmd_input, '>') != NULL)
+		output_redirect(data);
+	else
+		input_redirect(data);
+	free_matrix(data->aux);
+}
+
 void	input_handler(t_shell *data)
 {
-	if (ft_strchr(data->cmd_input, '|') != NULL)
+	if ((ft_strchr(data->cmd_input, '>') != NULL) || (ft_strchr(data->cmd_input,
+				'<') != NULL))
+	{
+		data->is_redirect = true;
+		data->cmd_args = ft_split2(data->cmd_input);
+		// redirection_verify(data);
+	}
+	else if (ft_strchr(data->cmd_input, '|') != NULL)
 		printf("pipe included\n");
 	else
 	{
