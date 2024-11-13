@@ -12,62 +12,46 @@
 
 #include "minishell.h"
 
-// void    ft_execve(char **cmd)
-// {
-//     int x;
-//     extern char **environ;
-//     t_shell data;
-    
-//     data.envp = environ;
-//     data.exec_path = add_char_into_matrix(ft_split(getenv("PATH"),
-// 						':'), cmd);
-// 			x = -1;
-// 			while (data.exec_path[++x])
-// 				execve(data.exec_path[x], cmd, environ);
-// }
-
-char *get_comand_before_redirect(char **comand, char *signal)
+void	output_redirect(t_shell *data)
 {
-    int len = 0;
-    int i;
+	int	i;
+	int	fd;
 
-    i = -1;
-    while (comand[++i] != NULL)
-    {
-        if (strcmp(comand[i], signal) == 0)
-            break;
-        len += ft_strlen(comand[i]) + 1;
-    }
-    char *result = (char *)malloc(len + 1);
-    result[0] = '\0';
-    int  j;
-    j = -1;
-    while (++j < i)
-    {
-        ft_strcat(result, comand[j]);
-        if (j < i - 1)
-            ft_strcat(result, " ");
-    }
-    return result;
+	i = -1;
+	data->aux = ft_split(data->cmd_input, '>');
+	while (data->aux[++i])
+		;
+	data->cmd_args = ft_split2(data->aux[0]);
+	if (*(ft_strchr(data->cmd_input, '>') + 1) == '>')
+		fd = open(data->aux[i - 1], O_WRONLY | O_CREAT | O_APPEND, 0644);
+	else
+		fd = open(data->aux[i - 1], O_WRONLY | O_CREAT | O_TRUNC, 0644);
+	if (fd < 0)
+	{
+		perror("bash");
+		return ;
+	}
+	dup2(fd, STDOUT_FILENO);
+	if (close(fd) == -1)
+		perror("Error closing file descriptor");
 }
 
-// int    check_redirection(char **comand)
-// {
-//     int i;
+void	input_redirect(t_shell *data)
+{
+	int	i;
+	int	fd;
 
-//     i = -1;
-//     while (comand[++i] != NULL)
-//     {
-//         if (strcmp(comand[i], ">") == 0)
-//             simple_output_redirect(comand);
-//         else if (strcmp(comand[i], ">>") == 0)
-//             double_output_redirect(comand);
-//         else if (strcmp(comand[i], "<"))
-//             simple_input_redirect(comand);
-//         else if (strcmp(comand[i], "<<") == 0)
-//             return (0); //double_input_redirect(comand);
-//         else if (strcmp(comand[i], "&>") ==0 || strcmp(comand[i], "2>") == 0)
-//             return (0);
-//     }
-//     return (0);
-// }
+	i = -1;
+	data->aux = ft_split(data->cmd_input, '<');
+	while (data->aux[++i])
+		;
+	data->cmd_args = ft_split2(data->aux[0]);
+	fd = open(data->aux[i - 1], O_RDONLY);
+	if (fd < 0)
+	{
+		perror("bash");
+		return ;
+	}
+	dup2(fd, STDIN_FILENO);
+	close(fd);
+}

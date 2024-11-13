@@ -46,21 +46,9 @@ void	redirection_verify(t_shell *data)
 	// 	|| (ft_strchr(data->cmd_input, '>') - 1) == '&')
 	// 	return ;
 	if (ft_strchr(data->cmd_input, '>') != NULL)
-	{
-		data->aux = ft_split(data->cmd_input, '>');
-		if (*(ft_strchr(data->cmd_input, '>') + 1) == '>')
-			double_output_redirect(data->aux);
-		else
-			simple_output_redirect(data);
-	}
+		output_redirect(data);
 	else
-	{
-		// data->aux = ft_split(data->cmd_input, '<');
-		// if (*(ft_strchr(data->cmd_input, '<') + 1) == '<')
-		// 	double_output_redirect(data->cmd_input);
-		// else
-		// 	simple_input_redirect(data);
-	}
+		input_redirect(data);
 	free_matrix(data->aux);
 }
 
@@ -69,7 +57,9 @@ void	input_handler(t_shell *data)
 	if ((ft_strchr(data->cmd_input, '>') != NULL) || (ft_strchr(data->cmd_input,
 				'<') != NULL))
 	{
-		redirection_verify(data);
+		data->is_redirect = true;
+		data->cmd_args = ft_split2(data->cmd_input);
+		// redirection_verify(data);
 	}
 	else if (ft_strchr(data->cmd_input, '|') != NULL)
 		printf("pipe included\n");

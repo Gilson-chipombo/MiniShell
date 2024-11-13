@@ -65,6 +65,8 @@ void	get_commands(t_shell *data)
 		data->new_process = fork();
 		if (data->new_process == 0)
 		{
+			if (data->is_redirect == true)
+				redirection_verify(data);
 			data->exec_path = add_char_into_matrix(ft_split(getenv("PATH"),
 						':'), data->cmd_args[0]);
 			x = -1;

@@ -42,6 +42,7 @@ typedef struct s_shell
 	char				**cmd_args;
 	char				**aux;
 	pid_t				new_process;
+	bool				is_redirect;
 	struct sigaction	sa;
 
 }						t_shell;
@@ -65,8 +66,8 @@ void					ft_strcat(char *dest, const char *src);
 void					redirection_verify(t_shell *data);
 int						check_redirection(char **comand);
 void					simple_input_redirect(t_shell *data);
-void					simple_output_redirect(t_shell *data);
-void					double_output_redirect(char **comand);
+void					output_redirect(t_shell *data);
+void					input_redirect(t_shell *data);
 // void					double_input_redirect(char **comand);
 
 #endif
