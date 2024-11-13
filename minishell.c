@@ -34,17 +34,17 @@ int	main(int ac, char *av[], char *envp[])
 
 	if (ac > 1 || av == NULL)
 		return (0);
-	ft_memset(&data, 0, sizeof(t_shell));
-	data.cur_dir = getcwd(NULL, 0);
-	data.envp = envp;
-	data.username = prompt_name(getenv("USER"));
 	while (1)
 	{
+		ft_memset(&data, 0, sizeof(t_shell));
+		data.envp = envp;
+		data.username = prompt_name(getenv("USER"));
 		data.cmd_input = readline(data.username);
 		ft_putstr_fd("\033[0m", 1);
 		if (*data.cmd_input != '\0')
 			add_history(data.cmd_input);
 		get_commands(&data);
+		// exit_feat(&data, 0);
 	}
 	return (0);
 }

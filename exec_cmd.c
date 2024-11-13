@@ -50,7 +50,6 @@ int	is_builtin(t_shell *data)
 		print_history();
 		return (1);
 	}
-	
 	return (0);
 }
 

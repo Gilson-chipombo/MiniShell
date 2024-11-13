@@ -12,19 +12,19 @@
 
 #include "minishell.h"
 
-void    ft_execve(char **cmd)
-{
-    int x;
-    extern char **environ;
-    t_shell data;
+// void    ft_execve(char **cmd)
+// {
+//     int x;
+//     extern char **environ;
+//     t_shell data;
     
-    data.envp = environ;
-    data.exec_path = add_char_into_matrix(ft_split(getenv("PATH"),
-						':'), cmd);
-			x = -1;
-			while (data.exec_path[++x])
-				execve(data.exec_path[x], cmd, environ);
-}
+//     data.envp = environ;
+//     data.exec_path = add_char_into_matrix(ft_split(getenv("PATH"),
+// 						':'), cmd);
+// 			x = -1;
+// 			while (data.exec_path[++x])
+// 				execve(data.exec_path[x], cmd, environ);
+// }
 
 char *get_comand_before_redirect(char **comand, char *signal)
 {
@@ -51,23 +51,23 @@ char *get_comand_before_redirect(char **comand, char *signal)
     return result;
 }
 
-int    check_redirection(char **comand)
-{
-    int i;
+// int    check_redirection(char **comand)
+// {
+//     int i;
 
-    i = -1;
-    while (comand[++i] != NULL)
-    {
-        if (strcmp(comand[i], ">") == 0)
-            simple_output_redirect(comand);
-        else if (strcmp(comand[i], ">>") == 0)
-            double_output_redirect(comand);
-        else if (strcmp(comand[i], "<"))
-            simple_input_redirect(comand);
-        else if (strcmp(comand[i], "<<") == 0)
-            return (0); //double_input_redirect(comand);
-        else if (strcmp(comand[i], "&>") ==0 || strcmp(comand[i], "2>") == 0)
-            return (0);
-    }
-    return (0);
-}
+//     i = -1;
+//     while (comand[++i] != NULL)
+//     {
+//         if (strcmp(comand[i], ">") == 0)
+//             simple_output_redirect(comand);
+//         else if (strcmp(comand[i], ">>") == 0)
+//             double_output_redirect(comand);
+//         else if (strcmp(comand[i], "<"))
+//             simple_input_redirect(comand);
+//         else if (strcmp(comand[i], "<<") == 0)
+//             return (0); //double_input_redirect(comand);
+//         else if (strcmp(comand[i], "&>") ==0 || strcmp(comand[i], "2>") == 0)
+//             return (0);
+//     }
+//     return (0);
+// }

@@ -14,6 +14,7 @@
 # define MINISHELL_H
 
 # include "./libft/libft.h"
+# include <fcntl.h>
 # include <readline/history.h>
 # include <readline/readline.h>
 # include <signal.h>
@@ -22,7 +23,6 @@
 # include <stdlib.h>
 # include <sys/wait.h>
 # include <unistd.h>
-#include <fcntl.h>
 
 # define RED "\033[0;31m"
 # define GREEN "\033[0;32m"
@@ -40,6 +40,7 @@ typedef struct s_shell
 	char				**exec_path;
 	char				**envp;
 	char				**cmd_args;
+	char				**aux;
 	pid_t				new_process;
 	struct sigaction	sa;
 
@@ -50,7 +51,8 @@ void					input_handler(t_shell *data);
 void					parser(t_shell *data);
 void					free_matrix(char **data);
 char					**ft_split2(char const *s);
-char 					*get_comand_before_redirect(char **comand, char *signal);
+char					*get_comand_before_redirect(char **comand,
+							char *signal);
 char					**add_char_into_matrix(char **matrix, char *s);
 void					print_history(void);
 void					ft_export(char **comand);
@@ -59,11 +61,12 @@ void					sh_env(void);
 void					show_export(void);
 void					ft_sort(int argc, char *argv[]);
 void					ft_strcat(char *dest, const char *src);
-void					ft_execve(char **comand, char *cmd);
+// void					ft_execve(t_shell *data);
+void					redirection_verify(t_shell *data);
 int						check_redirection(char **comand);
-void					simple_input_redirect(char **comand);
-void					simple_output_redirect(char **comand);
+void					simple_input_redirect(t_shell *data);
+void					simple_output_redirect(t_shell *data);
 void					double_output_redirect(char **comand);
-//void					double_input_redirect(char **comand);
+// void					double_input_redirect(char **comand);
 
 #endif

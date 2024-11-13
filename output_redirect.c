@@ -13,35 +13,29 @@
 
 void	simple_output_redirect(t_shell *data)
 {
-	int		i;
-	int		fd;
-	char	**cmd;
+	int	i;
+	int	fd;
 
 	i = -1;
-	while (data->cmd_input[++i] != NULL)
-	{
-		if (strcmp(data->cmd_input[i], ">") == 0)
-		{
-			cmd = ft_split(data->cmd_input, ">");
-            cmd[0];
-			fd = open(data->cmd_input[i + i], O_WRONLY | O_CREAT | O_TRUNC, 0644);
-			if (fd == -1)
-				perror("bash");
-			dup2(fd, STDOUT_FILENO);
-			close(fd);
-			data->cmd_input[i] = NULL;
-			break ;
-		}
-	}
-	ft_execve(data->cmd_input, cmd);
+	while (data->aux[++i])
+		;
+	data->cmd_args = ft_split2(data->aux[0]);
+	fd = open(data->aux[i - 1], O_WRONLY | O_CREAT | O_TRUNC, 0644);
+	if (fd < 0)
+		perror("bash");
+	dup2(fd, STDOUT_FILENO);
+	if (close(fd) == -1)
+		perror("Error closing file descriptor");
+	else
+		printf("File descriptor closed successfully\n");
 }
 
 void	double_output_redirect(char **comand)
 {
-	int i;
-	int fd;
-	char *cmd;
+	int	i;
+	int	fd;
 
+	// char	*cmd;
 	i = -1;
 	while (comand[++i] != NULL)
 	{
@@ -52,7 +46,7 @@ void	double_output_redirect(char **comand)
 				printf("bash: syntax error near unexpected token \'newline\'");
 				return ;
 			}
-			cmd = get_comand_before_redirect(comand, ">>");
+			// cmd = get_comand_before_redirect(comand, ">>");
 			fd = open(comand[i + i], O_WRONLY | O_CREAT | O_APPEND, 0644);
 			if (fd < 0)
 				printf("bash: no such file or directory: %s", comand[i + 1]);
@@ -62,5 +56,5 @@ void	double_output_redirect(char **comand)
 			break ;
 		}
 	}
-	ft_execve(comand, cmd);
+	// ft_execve(comand, cmd);
 }

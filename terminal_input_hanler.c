@@ -40,26 +40,38 @@ char	**add_char_into_matrix(char **matrix, char *s)
 	return (new_matrix);
 }
 
+void	redirection_verify(t_shell *data)
+{
+	// if (*(ft_strchr(data->cmd_input, '>') - 1) == '2'
+	// 	|| (ft_strchr(data->cmd_input, '>') - 1) == '&')
+	// 	return ;
+	if (ft_strchr(data->cmd_input, '>') != NULL)
+	{
+		data->aux = ft_split(data->cmd_input, '>');
+		if (*(ft_strchr(data->cmd_input, '>') + 1) == '>')
+			double_output_redirect(data->aux);
+		else
+			simple_output_redirect(data);
+	}
+	else
+	{
+		// data->aux = ft_split(data->cmd_input, '<');
+		// if (*(ft_strchr(data->cmd_input, '<') + 1) == '<')
+		// 	double_output_redirect(data->cmd_input);
+		// else
+		// 	simple_input_redirect(data);
+	}
+	free_matrix(data->aux);
+}
+
 void	input_handler(t_shell *data)
 {
-	char *str;
-	int	i;
-
-	i = -1;
-	while (data->cmd_input[i] != '\0')
+	if ((ft_strchr(data->cmd_input, '>') != NULL) || (ft_strchr(data->cmd_input,
+				'<') != NULL))
 	{
-		if (ft_strchr(data->cmd_input, ">>") != NULL)
-            double_output_redirect(data->cmd_input);
-        else if (ft_strchr(data->cmd_input, ">") != NULL)
-            simple_output_redirect(data);
-        else if (ft_strchr(data->cmd_input, "<<") != NULL)
-            simple_input_redirect(data->cmd_input);
-        else if (ft_strchr(data->cmd_input, "<<") != NULL)
-            return ; //double_input_redirect(data->cmd_input);
-        else if (ft_strchr(data->cmd_input, "&>") != NULL || ft_strchr(data->cmd_input, "2>") != NULL)
-            return ;
+		redirection_verify(data);
 	}
-	if (ft_strchr(data->cmd_input, '|') != NULL)
+	else if (ft_strchr(data->cmd_input, '|') != NULL)
 		printf("pipe included\n");
 	else
 	{
