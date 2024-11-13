@@ -36,6 +36,7 @@ typedef struct s_shell
 {
 	char				*cmd_input;
 	char				*username;
+	char				*filename;
 	char				**exec_path;
 	char				**envp;
 	char				**cmd_args;

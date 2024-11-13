@@ -22,10 +22,11 @@ void	output_redirect(t_shell *data)
 	while (data->aux[++i])
 		;
 	data->cmd_args = ft_split2(data->aux[0]);
+	data->filename = ft_strtrim(data->aux[i - 1], " ");
 	if (*(ft_strchr(data->cmd_input, '>') + 1) == '>')
-		fd = open(data->aux[i - 1], O_WRONLY | O_CREAT | O_APPEND, 0644);
+		fd = open(data->filename, O_WRONLY | O_CREAT | O_APPEND, 0644);
 	else
-		fd = open(data->aux[i - 1], O_WRONLY | O_CREAT | O_TRUNC, 0644);
+		fd = open(data->filename, O_WRONLY | O_CREAT | O_TRUNC, 0644);
 	if (fd < 0)
 	{
 		perror("bash");
@@ -46,7 +47,8 @@ void	input_redirect(t_shell *data)
 	while (data->aux[++i])
 		;
 	data->cmd_args = ft_split2(data->aux[0]);
-	fd = open(data->aux[i - 1], O_RDONLY);
+	data->filename = ft_strtrim(data->aux[i - 1], " ");
+	fd = open(data->filename, O_RDONLY);
 	if (fd < 0)
 	{
 		perror("bash");
