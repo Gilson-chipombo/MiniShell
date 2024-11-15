@@ -12,6 +12,7 @@
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
+# define MAX_LENGTH 500
 
 # include "./libft/libft.h"
 # include <fcntl.h>
@@ -37,6 +38,7 @@ typedef struct s_shell
 	char				*cmd_input;
 	char				*username;
 	char				*filename;
+	char				*delimiter;
 	char				**exec_path;
 	char				**envp;
 	char				**cmd_args;
@@ -62,13 +64,12 @@ void					sh_env(void);
 void					show_export(void);
 void					ft_sort(int argc, char *argv[]);
 void					ft_strcat(char *dest, const char *src);
-// void					ft_execve(t_shell *data);
 void					redirection_verify(t_shell *data);
 int						check_redirection(char **comand);
 void					simple_input_redirect(t_shell *data);
 void					output_redirect(t_shell *data);
 void					input_redirect(t_shell *data);
-// void					double_input_redirect(char **comand);
+int						ft_strcmp(char *s1, char *s2);
 void					exit_feat(t_shell *data, int exit_flag);
 
 #endif
