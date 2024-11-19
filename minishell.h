@@ -12,7 +12,7 @@
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
-# define MAX_LENGTH 500
+# define MAX_LENGTH 7000
 
 # include "./libft/libft.h"
 # include <fcntl.h>
@@ -45,6 +45,7 @@ typedef struct s_shell
 	char				**aux;
 	pid_t				new_process;
 	bool				is_redirect;
+	bool				is_pipe;
 	struct sigaction	sa;
 
 }						t_shell;
@@ -58,8 +59,10 @@ char					*get_comand_before_redirect(char **comand,
 							char *signal);
 char					**add_char_into_matrix(char **matrix, char *s);
 void					print_history(void);
+void					pipe_handler(t_shell *data);
 void					ft_export(char **comand);
 void					ft_unset(char **comand);
+void					ft_execve(t_shell *data);
 void					sh_env(void);
 void					show_export(void);
 void					ft_sort(int argc, char *argv[]);

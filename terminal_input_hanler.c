@@ -58,8 +58,10 @@ void	input_handler(t_shell *data)
 		data->cmd_args = ft_split2(data->cmd_input);
 	}
 	else if (ft_strchr(data->cmd_input, '|') != NULL)
-		printf("pipe included\n");
-	else
+	{
+		data->is_pipe = true;
+		data->cmd_args = ft_split2(data->cmd_input);
+	}else
 	{
 		data->cmd_args = ft_split2(data->cmd_input);
 		parser(data);
