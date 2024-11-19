@@ -38,20 +38,61 @@ char	*echo_quote_checker(char *str)
 	return (tmp);
 }
 
+void	verify_echo_args(t_shell *data)
+{
+	(void)data;
+}
+
+int	print_var(char *str)
+{
+	extern char	**environ;
+	char		*var;
+	int			i;
+	int			e;
+
+	var = str;
+	if (*var == ' ' || (*var >= 9 && *var <= 13))
+	{
+		free(var);
+		return (0);
+	}
+	i = 0;
+	while ((var[i] != ' ' && !(var[i] >= 9 && var[i] <= 13)) && var[i] != ','
+		&& var[i] != '.' && var[i] != '$' && var[i] != '\0')
+		i++;
+	// printf("VAR iterator: %d\n", i);
+	e = -1;
+	while (environ[++e])
+	{
+		if (ft_strncmp(var, environ[e], i) == 0 && environ[e][i] == '=')
+			ft_putstr_fd(ft_strchr(environ[e], '=') + 1, 1);
+	}
+	return (i);
+}
+
 void	echo_feat(t_shell *data)
 {
-	int i;
+	// bool s_quote;
+	// bool d_quote;
+	bool	n;
 	// int	x;
+	// s_quote = d_quote = false;
 
-	i = -1;
-	while (data->echo_args[++i])
+	n = false;
+	verify_echo_args(data);
+	while (*data->echo_args != '\0')
 	{
-		// if (data->echo_args[i] == '$')
-		// {
-		// 	x = 0;
-
-		// }
-		ft_putchar_fd(data->echo_args[i], 1);
+		if (*data->echo_args == '$')
+		{
+			data->echo_args += print_var(ft_strdup(ft_strchr(data->echo_args,
+							'$') + 1));
+		}
+		else if (*data->echo_args == '\'' || *data->echo_args == '\"')
+			;
+		else
+			ft_putchar_fd(*data->echo_args, 1);
+		data->echo_args++;
 	}
-	ft_putchar_fd('\n', 1);
+	if (!n)
+		ft_putchar_fd('\n', 1);
 }

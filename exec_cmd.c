@@ -40,7 +40,7 @@ int	is_builtin(t_shell *data)
 		print_history();
 		return (1);
 	}
-	if (ft_strncmp(data->cmd_args[0], "echo", 8) == 0)
+	if (ft_strncmp(data->cmd_args[0], "echo", 5) == 0)
 	{
 		echo_feat(data);
 		return (1);
