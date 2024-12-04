@@ -32,6 +32,8 @@
 # define PURPLE "\033[0;35m"
 # define CYAN "\033[0;36m"
 # define RESET "\033[0m"
+# define MAX_BUF 1024
+# define MAX_CMDS 100
 
 typedef struct s_shell
 {
@@ -50,6 +52,44 @@ typedef struct s_shell
 
 }						t_shell;
 
+typedef struct s_redirects
+{
+	char				*input_file;
+	char				*output_file;
+	int					append_output;
+}						t_redirects;
+
+typedef struct s_vars
+{
+	int					i;
+	int					j;
+	int					fd;
+	char				*path_env;
+	char				*path;
+	char				*dir;
+	char				**tok;
+}						t_vars;
+
+typedef struct s_command
+{
+	char				*command;
+	char				**args;
+	t_redirects			redirects;
+	t_vars				var;
+}						t_command;
+
+typedef struct s_Shell
+{
+	char				*input;
+	char				**cmds;
+	int					num_commands;
+	pid_t				pid;
+	char				*args[MAX_BUF];
+	int					num_pipes;
+	int					pipe_fds[MAX_CMDS][2];
+	t_command			command_info[MAX_CMDS];
+}						t_Shell;
+
 void					get_commands(t_shell *data);
 void					input_handler(t_shell *data);
 void					parser(t_shell *data);
@@ -58,8 +98,10 @@ char					**ft_split2(char const *s);
 char					*get_comand_before_redirect(char **comand,
 							char *signal);
 char					**add_char_into_matrix(char **matrix, char *s);
+char					*ft_strcpy(char *dest, char *src);
 void					print_history(void);
 void					pipe_handler(t_shell *data);
+char					*ft_strtok(char *str, const char *delim);
 void					ft_export(char **comand);
 void					ft_unset(char **comand);
 void					ft_execve(t_shell *data);
@@ -73,6 +115,11 @@ void					simple_input_redirect(t_shell *data);
 void					output_redirect(t_shell *data);
 void					input_redirect(t_shell *data);
 int						ft_strcmp(char *s1, char *s2);
+size_t					ft_strcspn(const char *str1, const char *str2);
 void					exit_feat(t_shell *data, int exit_flag);
-
+void					cleanup_and_wait(t_Shell *shell);
+void					setup_input_redirection(t_command *cmd, int i,
+							t_Shell *shell);
+void					setup_output_redirection(t_command *cmd, int i,
+							t_Shell *shell);
 #endif

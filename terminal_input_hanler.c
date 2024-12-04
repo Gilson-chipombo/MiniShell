@@ -52,16 +52,12 @@ void	redirection_verify(t_shell *data)
 void	input_handler(t_shell *data)
 {
 	if ((ft_strchr(data->cmd_input, '>') != NULL) || (ft_strchr(data->cmd_input,
-				'<') != NULL))
-	{
-		data->is_redirect = true;
-		data->cmd_args = ft_split2(data->cmd_input);
-	}
-	else if (ft_strchr(data->cmd_input, '|') != NULL)
+				'<') != NULL) || (ft_strchr(data->cmd_input, '|') != NULL))
 	{
 		data->is_pipe = true;
 		data->cmd_args = ft_split2(data->cmd_input);
-	}else
+	}
+	else
 	{
 		data->cmd_args = ft_split2(data->cmd_input);
 		parser(data);

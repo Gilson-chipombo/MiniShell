@@ -24,6 +24,7 @@ void	ft_execve(t_shell *data)
 	printf("%s: command not found\n", data->cmd_args[0]);
 	exit_feat(data, 1);
 }
+
 int	is_builtin(t_shell *data)
 {
 	if (ft_strncmp("cd", data->cmd_args[0], 3) == 0)
@@ -77,11 +78,10 @@ void	get_commands(t_shell *data)
 		data->new_process = fork();
 		if (data->new_process == 0)
 		{
-			if (data->is_redirect == true)
-				redirection_verify(data);
 			if (data->is_pipe == true)
 				pipe_handler(data);
-			ft_execve(data);
+			else
+				ft_execve(data);
 		}
 		else
 			wait(NULL);
