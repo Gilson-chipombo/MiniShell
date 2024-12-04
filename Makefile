@@ -17,9 +17,9 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
 SRC = minishell.c exec_cmd.c terminal_input_hanler.c set_free.c ft_split2.c \
-		parser.c ft_history.c export.c echo.c sort_params.c ft_strcat.c unset.c \
-		redirection.c \
-		./parse/token_utils.c ./parse/handle_input.c ./parse/lx_analysis.c
+	echo.c  ./parse/token_utils.c ./parse/handle_input.c ./parse/lx_analysis.c \
+	parser.c ft_history.c export.c sort_params.c ft_strcpy.c ft_strcat.c unset.c \
+	redirection.c ft_strcmp.c pipe.c setup_redirection.c ft_strcspn.c ft_strtok.c \
 
 OBJ = $(SRC:.c=.o)
 

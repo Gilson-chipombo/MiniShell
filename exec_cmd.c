@@ -12,6 +12,19 @@
 
 #include "minishell.h"
 
+void	ft_execve(t_shell *data)
+{
+	int	x;
+
+	data->exec_path = add_char_into_matrix(ft_split(getenv("PATH"), ':'),
+			data->cmd_args[0]);
+	x = -1;
+	while (data->exec_path[++x])
+		execve(data->exec_path[x], data->cmd_args, data->envp);
+	printf("%s: command not found\n", data->cmd_args[0]);
+	exit_feat(data, 1);
+}
+
 int	is_builtin(t_shell *data)
 {
 	if (ft_strncmp(data->cmd_args[0], "cd", 3) == 0)
@@ -52,8 +65,8 @@ int	is_builtin(t_shell *data)
 
 void	get_commands(t_shell *data)
 {
-	int	x;
-	
+	if (*data->cmd_input == '\0')
+		return ;
 	input_handler(data);
 	if (*data->cmd_input == '\0' || *data->cmd_args == NULL)
 		return ;
@@ -62,15 +75,10 @@ void	get_commands(t_shell *data)
 		data->new_process = fork();
 		if (data->new_process == 0)
 		{
-			if (data->is_redirect == true)
-				redirection_verify(data);
-			data->exec_path = add_char_into_matrix(ft_split(getenv("PATH"),
-						':'), data->cmd_args[0]);
-			x = -1;
-			while (data->exec_path[++x])
-				execve(data->exec_path[x], data->cmd_args, data->envp);
-			printf("%s: command not found\n", data->cmd_args[0]);
-			exit_feat(data, 1);
+			if (data->is_pipe == true)
+				pipe_handler(data);
+			else
+				ft_execve(data);
 		}
 		else
 			wait(NULL);
