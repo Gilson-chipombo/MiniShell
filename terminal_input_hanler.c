@@ -54,18 +54,15 @@ void	redirection_verify(t_shell *data)
 
 void	input_handler(t_shell *data)
 {
+	lexical_analysis(data);
+	if (ft_strchr(data->cmd_input, '|') != NULL)
+		data->process = ft_split(data->cmd_input, '|');
 	if ((ft_strchr(data->cmd_input, '>') != NULL) || (ft_strchr(data->cmd_input,
 				'<') != NULL))
 	{
 		data->is_redirect = true;
 		data->cmd_args = ft_split2(data->cmd_input);
-		// redirection_verify(data);
 	}
-	else if (ft_strchr(data->cmd_input, '|') != NULL)
-		printf("pipe included\n");
 	else
-	{
 		data->cmd_args = ft_split2(data->cmd_input);
-		parser(data);
-	}
 }

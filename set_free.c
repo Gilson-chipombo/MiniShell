@@ -37,3 +37,15 @@ void	free_matrix(char **data)
 		free(data[i++]);
 	free(data);
 }
+
+void free_lst(t_token *lst)
+{
+	t_token *tmp;
+
+	while (lst != NULL)
+	{
+		tmp = lst;
+		lst = lst->node;
+		free(tmp);
+	}
+}

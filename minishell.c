@@ -17,14 +17,14 @@ char	*prompt_name(char *str)
 	char	*name;
 
 	if (str == NULL)
-		return (ft_strdup("\033[22;32;9mMiniShell\033[0m% \033[0;33m"));
+		return (ft_strdup("MiniShell% "));
 	name = malloc(sizeof(char) * 100);
 	if (name == NULL)
-		return (ft_strdup("\033[22;32;9mMiniShell\033[0m% \033[0;33m"));
+		return (ft_strdup("MiniShell% "));
 	ft_memset(name, 0, sizeof(char *));
-	ft_strlcat(name, "\033[22;32;9m", 100);
+	ft_strlcat(name, "\001\033[22;32;9m\002", 100);
 	ft_strlcat(name, str, 100);
-	ft_strlcat(name, "\033[0m% \033[0;33m", 100);
+	ft_strlcat(name, "\001\033[0m\002% \001\033[0;33m\002", 100);
 	return (name);
 }
 
@@ -40,7 +40,7 @@ int	main(int ac, char *av[], char *envp[])
 		data.envp = envp;
 		data.username = prompt_name(getenv("USER"));
 		data.cmd_input = readline(data.username);
-		ft_putstr_fd("\033[0m", 1);
+		ft_putstr_fd("\001\033[0m\002", 1);
 		if (*data.cmd_input != '\0')
 			add_history(data.cmd_input);
 		get_commands(&data);

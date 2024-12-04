@@ -31,6 +31,17 @@
 # define PURPLE "\033[0;35m"
 # define CYAN "\033[0;36m"
 # define RESET "\033[0m"
+# define S_QUOTE 1
+# define D_QUOTE 0
+
+typedef enum e_token_type
+{
+	T_CMD = 1,
+	T_ARG,
+	T_REDIR,
+	T_PIPE,
+
+}						t_token_type;
 
 typedef struct s_shell
 {
@@ -42,11 +53,20 @@ typedef struct s_shell
 	char				**envp;
 	char				**cmd_args;
 	char				**aux;
+	char				**process;
 	pid_t				new_process;
 	bool				is_redirect;
 	struct sigaction	sa;
 
 }						t_shell;
+
+typedef struct s_token
+{
+	int					id;
+	char				*token;
+	t_token_type		token_type;
+	struct s_token		*node;
+}						t_token;
 
 void					get_commands(t_shell *data);
 void					input_handler(t_shell *data);
@@ -73,5 +93,9 @@ void					input_redirect(t_shell *data);
 // void					double_input_redirect(char **comand);
 void					exit_feat(t_shell *data, int exit_flag);
 void					echo_feat(t_shell *data);
+void					lexical_analysis(t_shell *data);
+void					free_lst(t_token *lst);
+int						args_count(t_shell *data);
+t_token					*convert_input_to_stack(char *str);
 
 #endif

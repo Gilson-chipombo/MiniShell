@@ -53,10 +53,10 @@ int	is_builtin(t_shell *data)
 void	get_commands(t_shell *data)
 {
 	int	x;
-
-	if (*data->cmd_input == '\0')
-		return ;
+	
 	input_handler(data);
+	if (*data->cmd_input == '\0' || *data->cmd_args == NULL)
+		return ;
 	if (is_builtin(data) != 1)
 	{
 		data->new_process = fork();
