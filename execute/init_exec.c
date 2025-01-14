@@ -107,11 +107,6 @@ static void	handle_execution_loop(t_shell **exec, t_vars *var, t_shell *data)
 			execute(exec[var->i], data);
 			exit(0);
 		}
-		else
-		{
-			wait(&data->status->exit_status);
-			data->status->exit_status = WEXITSTATUS(data->status->exit_status);
-		}
 	}
 }
 
@@ -137,7 +132,8 @@ int	main_execution(t_shell *data, t_token **matrix)
 	}
 	var.i = -1;
 	while (++var.i < var.exec_limit)
-		wait(NULL);
+		wait(&data->status->exit_status);
+	data->status->exit_status = WEXITSTATUS(data->status->exit_status);
 	free_shell_matrix(exec);
 	return (0);
 }
