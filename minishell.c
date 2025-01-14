@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: fmalungo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/09 12:38:03 by fmalungo          #+#    #+#             */
-/*   Updated: 2024/10/09 13:16:11 by fmalungo         ###   ########.fr       */
+/*   Created: 2024/12/07 11:21:19 by fmalungo          #+#    #+#             */
+/*   Updated: 2024/12/07 11:21:21 by fmalungo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,23 +28,59 @@ char	*prompt_name(char *str)
 	return (name);
 }
 
-int	main(int ac, char *av[], char *envp[])
+void	ft_minishell(t_shell *data)
 {
-	t_shell	data;
+	t_token	*token_list;
+	t_token	*tmp;
+	t_token	**matrix;
+	int		num_token;
+	int		i;
 
-	if (ac > 1 || av == NULL)
-		return (0);
+	i = 0;
+	if (*data->cmd_input != '\0')
+		add_history(data->cmd_input);
+	if (syntax_checker(data->cmd_input) == -1)
+		return ;
+	token_list = tokenization(data);
+	tmp = token_list;
+	num_token = token_size(token_list);
+	matrix = (t_token **)malloc((num_token + 1) * sizeof(t_token *));
+	while (token_list != NULL)
+	{
+		matrix[i++] = token_list;
+		token_list = token_list->node;
+	}
+	matrix[i] = NULL;
+	main_execution(data, matrix);
+	free_lst(tmp);
+	free_matrix(data->tmp);
+	free(matrix);
+}
+
+int	main(void)
+{
+	t_shell		data;
+	t_status	status;
+	extern char	**environ;
+
+	signal(SIGINT, sigint_handler);
+	signal(SIGQUIT, SIG_IGN);
+	status.exit_status = 0;
 	while (1)
 	{
-		ft_memset(&data, 0, sizeof(t_shell));
-		data.envp = envp;
+		data.envp = environ;
+		data.status = &status;
 		data.username = prompt_name(getenv("USER"));
 		data.cmd_input = readline(data.username);
+		if (!data.cmd_input)
+		{
+			free(data.username);
+			break ;
+		}
 		ft_putstr_fd("\001\033[0m\002", 1);
-		if (*data.cmd_input != '\0')
-			add_history(data.cmd_input);
-		get_commands(&data);
-		exit_feat(&data, 0);
+		ft_minishell(&data);
+		free(data.username);
+		free(data.cmd_input);
 	}
 	return (0);
 }

@@ -1,33 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strcspn.c                                       :+:      :+:    :+:   */
+/*   tokenizers_utils.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: gbravo-f <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/02 19:28:34 by gbravo-f          #+#    #+#             */
-/*   Updated: 2024/12/02 19:37:31 by gbravo-f         ###   ########.fr       */
+/*   Created: 2025/01/14 01:14:46 by gbravo-f          #+#    #+#             */
+/*   Updated: 2025/01/14 01:14:48 by gbravo-f         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 
-size_t	ft_strcspn(const char *str1, const char *str2)
+void	process_char(char c, char *temp, int *index)
 {
-	size_t	i;
-	size_t	j;
+	temp[*index] = c;
+	(*index)++;
+}
 
-	i = 0;
-	j = 0;
-	while (str1[i] != '\0')
-	{
-		while (str2[j] != '\0')
-		{
-			if (str1[i] == str2[j])
-				return (i);
-			j++;
-		}
-		i++;
-	}
-	return (i);
+bool	is_delimiter(char c)
+{
+	return (c == ' ');
 }

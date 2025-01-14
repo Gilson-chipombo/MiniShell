@@ -1,24 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_strcat.c                                        :+:      :+:    :+:   */
+/*   ft_strndup.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: gbravo-f <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/09 11:29:46 by gbravo-f          #+#    #+#             */
-/*   Updated: 2024/11/09 16:56:38 by gbravo-f         ###   ########.fr       */
+/*   Created: 2025/01/13 13:32:49 by gbravo-f          #+#    #+#             */
+/*   Updated: 2025/01/13 13:37:13 by gbravo-f         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-void	ft_strcat(char *dest, const char *src)
+#include "minishell.h"
+
+char	*ft_strndup(char *str, size_t n)
 {
-	while (*dest != '\0')
-		dest++;
-	while (*src != '\0')
-	{
-		*dest = *src;
-		dest++;
-		src++;
-	}
-	*dest = '\0';
+	char	*dup;
+
+	dup = (char *)malloc(n + 1);
+	if (dup == NULL)
+		return (NULL);
+	ft_strncpy(dup, str, n);
+	dup[n] = '\0';
+	return (dup);
 }

@@ -5,12 +5,38 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: fmalungo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/12/04 11:12:29 by fmalungo          #+#    #+#             */
-/*   Updated: 2024/12/04 11:12:34 by fmalungo         ###   ########.fr       */
+/*   Created: 2024/12/07 12:29:08 by fmalungo          #+#    #+#             */
+/*   Updated: 2024/12/07 12:29:11 by fmalungo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
+
+int	token_size(t_token *list)
+{
+	int	len;
+
+	len = 0;
+	while (list != NULL)
+	{
+		len++;
+		list = list->node;
+	}
+	return (len);
+}
+
+int	ft_is_empty(char *str)
+{
+	int	i;
+
+	i = -1;
+	if (!*str)
+		return (1);
+	while (str[++i])
+		if (!ft_isspace(str[i]))
+			return (0);
+	return (1);
+}
 
 static char	*escape_quote(char **str)
 {
@@ -24,15 +50,13 @@ static char	*escape_quote(char **str)
 	return (tmp);
 }
 
-int	args_count(t_shell *data)
+int	args_count(char *str)
 {
 	int		counter;
 	int		flag;
-	char	*str;
 
 	counter = 0;
 	flag = 0;
-	str = data->cmd_input;
 	while (*str)
 	{
 		if ((*str == '"' || *str == '\'') && escape_quote(&str) == NULL)

@@ -5,35 +5,24 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: gbravo-f <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/09 17:12:37 by gbravo-f          #+#    #+#             */
-/*   Updated: 2024/11/09 18:45:54 by gbravo-f         ###   ########.fr       */
+/*   Created: 2025/01/13 17:31:18 by gbravo-f          #+#    #+#             */
+/*   Updated: 2025/01/13 17:31:21 by gbravo-f         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "minishell.h"
 
-void	ft_unset(char **comand)
+void	ft_unset(char **cmd_args)
 {
-	int			i;
-	int			j;
-	int			pos;
-	char		*var;
-	extern char	**environ;
+	int	i;
 
-	i = -1;
-	pos = 0;
-	while (comand[++pos] != NULL)
+	i = 0;
+	while (cmd_args[++i] != NULL)
 	{
-		var = comand[pos];
-		while (environ[++i] != NULL)
+		if (unsetenv(cmd_args[i]) == -1)
 		{
-			if (ft_strncmp(environ[i], var, ft_strlen(var)) == 0
-				&& environ[i][ft_strlen(var)] == '=')
-			{
-				j = i;
-				while (environ[i] != NULL)
-					environ[i++] = environ[++j];
-			}
+			perror("unsetenv");
+			exit(EXIT_FAILURE);
 		}
-		i = -1;
 	}
 }

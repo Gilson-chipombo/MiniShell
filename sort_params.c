@@ -10,7 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h>
 #include "minishell.h"
 
 void	ft_sort(int argc, char *argv[])
@@ -25,10 +24,10 @@ void	ft_sort(int argc, char *argv[])
 		j = 1;
 		while (j < argc)
 		{
-			if (ft_strcmp(argv[j -1], argv[j]) > 0)
+			if (ft_strcmp(argv[j - 1], argv[j]) > 0)
 			{
 				temp = argv[j - 1];
-				argv[j -1] = argv[j];
+				argv[j - 1] = argv[j];
 				argv[j] = temp;
 			}
 			j++;

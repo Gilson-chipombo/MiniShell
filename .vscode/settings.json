@@ -4,6 +4,8 @@
         "libft.h": "c",
         "history.h": "c",
         "readline.h": "c",
-        "type_traits": "c"
+        "type_traits": "c",
+        "cstdlib": "c",
+        "typeinfo": "c"
     }
 }

@@ -1,16 +1,34 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   terminal_input_hanler.c                            :+:      :+:    :+:   */
+/*   execute_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: fmalungo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/10/21 10:20:22 by fmalungo          #+#    #+#             */
-/*   Updated: 2024/10/21 10:20:27 by fmalungo         ###   ########.fr       */
+/*   Created: 2024/12/09 21:40:53 by fmalungo          #+#    #+#             */
+/*   Updated: 2024/12/09 21:40:55 by fmalungo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
+
+int	execution_count(t_token **matrix)
+{
+	int	count;
+	int	i;
+
+	i = 0;
+	count = 1;
+	if (matrix == NULL || *matrix == NULL)
+		return (0);
+	while (matrix[i] != NULL)
+	{
+		if (matrix[i]->token_type == T_PIPE)
+			count++;
+		i++;
+	}
+	return (count);
+}
 
 char	**add_char_into_matrix(char **matrix, char *s)
 {
@@ -38,28 +56,4 @@ char	**add_char_into_matrix(char **matrix, char *s)
 	new_matrix[y] = NULL;
 	free_matrix(matrix);
 	return (new_matrix);
-}
-
-void	redirection_verify(t_shell *data)
-{
-	if (ft_strchr(data->cmd_input, '>') != NULL)
-		output_redirect(data);
-	else
-		input_redirect(data);
-	free_matrix(data->aux);
-}
-
-void	input_handler(t_shell *data)
-{
-	lexical_analysis(data);
-	if (ft_strchr(data->cmd_input, '|') != NULL)
-		data->process = ft_split(data->cmd_input, '|');
-	if ((ft_strchr(data->cmd_input, '>') != NULL) || (ft_strchr(data->cmd_input,
-				'<') != NULL) || (ft_strchr(data->cmd_input, '|') != NULL))
-	{
-		data->is_pipe = true;
-		data->cmd_args = ft_split2(data->cmd_input);
-	}
-	else
-		data->cmd_args = ft_split2(data->cmd_input);
 }

@@ -5,88 +5,84 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: gbravo-f <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/11/15 15:42:47 by gbravo-f          #+#    #+#             */
-/*   Updated: 2024/11/15 15:42:50 by gbravo-f         ###   ########.fr       */
+/*   Created: 2025/01/08 14:02:40 by gbravo-f          #+#    #+#             */
+/*   Updated: 2025/01/08 14:02:43 by gbravo-f         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	here_document(t_shell *data)
+void	handle_heredoc(const char *delimiter, const char *filename)
 {
-	char	*input;
-	char	*array[MAX_LENGTH];
-	int		count;
-	int		i;
+	char	*line;
+	size_t	len;
+	ssize_t	nread;
+	int		fd;
 
-	count = 0;
+	line = NULL;
+	len = 0;
+	fd = open(filename, O_WRONLY | O_CREAT | O_TRUNC, 0644);
+	if (fd == -1)
+	{
+		perror("Erro ao criar arquivo para heredoc");
+		exit(1);
+	}
 	while (1)
 	{
-		input = readline("> ");
-		if (ft_strcmp(input, data->filename) == 0)
+		nread = getline(&line, &len, stdin);
+		if (nread == -1)
 			break ;
-		array[count++] = input;
+		if (ft_strncmp(line, delimiter, strlen(delimiter)) == 0
+			&& line[strlen(delimiter)] == '\n')
+			break ;
+		write(fd, line, nread);
 	}
-	i = -1;
-	if (ft_strcmp(data->cmd_args[0], "cat") == 0 || ft_strcmp(data->cmd_args[0],
-			"ssh") == 0)
-	{
-		while (++i < count)
-			printf("%s\n", array[i]);
-	}
-	else
-		return ;
-	free(input);
-	exit(1);
+	free(line);
+	close(fd);
 }
 
-void	output_redirect(t_shell *data)
+void	input_redirection(t_shell *data, t_vars *var)
 {
-	int	i;
-	int	fd;
-
-	i = -1;
-	data->aux = ft_split(data->cmd_input, '>');
-	while (data->aux[++i])
-		;
-	data->cmd_args = ft_split2(data->aux[0]);
-	data->filename = ft_strtrim(data->aux[i - 1], " ");
-	if (*(ft_strchr(data->cmd_input, '>') + 1) == '>')
-		fd = open(data->filename, O_WRONLY | O_CREAT | O_APPEND, 0644);
-	else
-		fd = open(data->filename, O_WRONLY | O_CREAT | O_TRUNC, 0644);
-	if (fd < 0)
+	if (data->heredoc)
 	{
-		perror("bash");
-		return ;
-	}
-	dup2(fd, STDOUT_FILENO);
-	if (close(fd) == -1)
-		perror("Error closing file descriptor");
-}
-
-void	input_redirect(t_shell *data)
-{
-	int	i;
-	int	fd;
-
-	i = -1;
-	data->aux = ft_split(data->cmd_input, '<');
-	while (data->aux[++i])
-		;
-	data->cmd_args = ft_split2(data->aux[0]);
-	data->filename = ft_strtrim(data->aux[i - 1], " ");
-	if (*(ft_strchr(data->cmd_input, '<') + 1) == '<')
-		here_document(data);
-	else
-	{
-		fd = open(data->filename, O_RDONLY);
-		if (fd < 0)
+		var->in_fd = open(data->infile, O_RDONLY);
+		if (var->in_fd < 0)
 		{
-			perror("bash");
-			return ;
+			perror("Erro ao abrir arquivo de heredoc");
+			exit(EXIT_FAILURE);
 		}
-		dup2(fd, STDIN_FILENO);
-		close(fd);
+		dup2(var->in_fd, STDIN_FILENO);
+		close(var->in_fd);
+	}
+	else
+	{
+		var->in_fd = open(data->infile, O_RDONLY);
+		if (var->in_fd < 0)
+			exit(EXIT_FAILURE);
+		dup2(var->in_fd, STDIN_FILENO);
+		close(var->in_fd);
+	}
+}
+
+void	redirection(t_shell *data)
+{
+	t_vars	var;
+
+	var.in_fd = -1;
+	var.out_fd = -1;
+	if (data->infile)
+		input_redirection(data, &var);
+	if (data->outfile)
+	{
+		if (data->append_outfile)
+			var.out_fd = open(data->outfile, O_WRONLY | O_CREAT | O_APPEND,
+					0644);
+		else
+			var.out_fd = open(data->outfile, O_WRONLY | O_CREAT | O_TRUNC,
+					0644);
+		if (var.out_fd < 0)
+			exit(EXIT_FAILURE);
+		dup2(var.out_fd, STDOUT_FILENO);
+		close(var.out_fd);
 	}
 }

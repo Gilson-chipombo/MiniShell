@@ -37,18 +37,40 @@ void	free_matrix(char **data)
 		return ;
 	i = 0;
 	while (data[i])
-		free(data[i++]);
+	{
+		free(data[i]);
+		data[i++] = NULL;
+	}
 	free(data);
+	data = NULL;
 }
 
-void free_lst(t_token *lst)
+void	free_shell_matrix(t_shell **data)
 {
-	t_token *tmp;
+	int	i;
+
+	if (data == NULL)
+		return ;
+	i = 0;
+	while (data[i])
+	{
+		free(data[i]->cmd_args);
+		free(data[i]);
+		data[i++] = NULL;
+	}
+	free(data);
+	data = NULL;
+}
+
+void	free_lst(t_token *lst)
+{
+	t_token	*tmp;
 
 	while (lst != NULL)
 	{
 		tmp = lst;
 		lst = lst->node;
+		free(tmp->token);
 		free(tmp);
 	}
 }
