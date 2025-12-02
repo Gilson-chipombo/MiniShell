@@ -16,6 +16,7 @@ char	*prompt_name(char *str)
 {
 	char	*name;
 
+
 	if (str == NULL)
 		return (ft_strdup("MiniShell% "));
 	name = malloc(sizeof(char) * 100);
